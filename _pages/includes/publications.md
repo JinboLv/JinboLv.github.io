@@ -7,5 +7,7 @@
   </header>
   <div class="publication-list">
     <p class="status-label"><span aria-hidden="true"></span> In preparation</p>
+    <h3 class="publication-title"><a href="{{ '/hybridrsc/' | relative_url }}">HybridRSC: Compact Gated CNN–Attention Networks for Fine-Grained Road Surface Classification</a></h3>
+    <a class="publication-project-link" href="{{ '/hybridrsc/' | relative_url }}">Project page</a>
   </div>
 </section>

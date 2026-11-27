@@ -2,7 +2,7 @@
   <header class="section-heading">
     <div>
       <span class="section-index">05 / Education</span>
-      <h2 id="education-title">Learning<br> by asking.</h2>
+      <h2 id="education-title">Learning by asking.</h2>
     </div>
   </header>
 

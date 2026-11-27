@@ -2,7 +2,7 @@
   <header class="section-heading">
     <div>
       <span class="section-index">02 / Research interests</span>
-      <h2 id="research-title">Questions<br> worth exploring.</h2>
+      <h2 id="research-title">Questions worth exploring.</h2>
     </div>
   </header>
   <ol class="research-list">

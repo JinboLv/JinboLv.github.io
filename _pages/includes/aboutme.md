@@ -2,7 +2,7 @@
   <header class="section-heading">
     <div>
       <span class="section-index">01 / Introduction</span>
-      <h2 id="about-title">A little<br> about me.</h2>
+      <h2 id="about-title">A little about me.</h2>
     </div>
   </header>
 

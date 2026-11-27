@@ -2,7 +2,7 @@
   <header class="section-heading">
     <div>
       <span class="section-index">04 / Publications</span>
-      <h2 id="publications-title">Work in<br> the making.</h2>
+      <h2 id="publications-title">Curiosity made real.</h2>
     </div>
   </header>
   <div class="publication-list">

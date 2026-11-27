@@ -2,7 +2,7 @@
   <header class="section-heading">
     <div>
       <span class="section-index">06 / Experience</span>
-      <h2 id="internships-title">Ideas<br> into practice.</h2>
+      <h2 id="internships-title">Ideas into practice.</h2>
     </div>
   </header>
 

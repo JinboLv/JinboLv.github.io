@@ -47,30 +47,6 @@
     return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   };
 
-  // Optional restrained Web Audio tactile synthesizer (muted by default)
-  let audioCtx = null;
-  let soundOn = false;
-  function playChime(freq = 330, dur = 0.24, vol = 0.032) {
-    if (!soundOn) return;
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.015, now + dur);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(vol, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + dur + 0.02);
-    } catch (_) {}
-  }
-
   root.innerHTML = `
     <div class="ms-stage" tabindex="0" aria-label="HybridRSC interactive research motion reel">
       <canvas class="ms-canvas" aria-hidden="true"></canvas>
@@ -182,7 +158,6 @@
           `).join('')}
         </div>
         <div class="ms-btn-group">
-          <button class="ms-ctrl-btn" id="ms-sound" aria-pressed="false" aria-label="Toggle subtle audio">Sound off</button>
           <button class="ms-ctrl-btn" id="ms-play" aria-label="Pause showcase">Pause</button>
         </div>
       </div>
@@ -196,7 +171,6 @@
   const chapBtns = [...root.querySelectorAll('.ms-chapter')];
   const chapBars = [...root.querySelectorAll('.ms-chapter-track i')];
   const playBtn = root.querySelector('#ms-play');
-  const soundBtn = root.querySelector('#ms-sound');
   const scaleCards = [...root.querySelectorAll('.ms-scale-card')];
   const fCards = [...root.querySelectorAll('.ms-fcard')];
   const accRollEl = root.querySelector('#ms-acc-roll');
@@ -777,7 +751,6 @@
       });
       chapBtns.forEach((b, i) => b.setAttribute('aria-current', String(i === act)));
       root.dataset.chapter = String(act);
-      playChime([293.66, 329.63, 392.0, 440.0][act], 0.28, 0.025);
     }
 
     chapBars.forEach((bar, i) => {
@@ -864,8 +837,6 @@
     playBtn.textContent = playing ? 'Pause' : 'Play';
     playBtn.setAttribute('aria-label', playing ? 'Pause showcase' : 'Play showcase');
     root.dataset.playing = String(playing);
-    soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
-    soundBtn.setAttribute('aria-pressed', String(soundOn));
   }
 
   function setPlaying(val) {
@@ -886,11 +857,6 @@
   }
 
   playBtn.addEventListener('click', () => setPlaying(!playing));
-  soundBtn.addEventListener('click', () => {
-    soundOn = !soundOn;
-    syncUI();
-    if (soundOn) playChime(440, 0.18, 0.03);
-  });
   chapBtns.forEach((b, i) => b.addEventListener('click', () => jumpTo(i)));
 
   stage.addEventListener('pointermove', e => {

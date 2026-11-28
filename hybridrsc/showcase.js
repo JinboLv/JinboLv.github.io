@@ -521,7 +521,7 @@
     ctx.restore();
   }
 
-  function drawAct2Frontier(local, dur, alpha) {
+  function drawAct2Frontier(local, dur, alpha, isStatic) {
     const box = getRectInStage(chartSlot);
     if (!box || box.w < 120 || box.h < 120) return;
 
@@ -582,32 +582,29 @@
     });
 
     const pts = ourModels.map(m => ({ x: sx(m.params), y: sy(m.acc), m }));
-    const curveProg = easeInOut((local - 0.9) / 2.25);
+    const activeFIdx = getFrontierIdx(local, isStatic);
+    const segProgress = pts.slice(1).map((_, i) =>
+      isStatic ? 1 : easeOutCubic((local - F_STOPS[i + 1]) / F_STEP_DUR)
+    );
 
-    if (curveProg > 0.01) {
-      const segs = [];
-      let totalLen = 0;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const len = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
-        segs.push(len);
-        totalLen += len;
+    const drawn = [pts[0]];
+    let movingHead = null;
+    for (let i = 0; i < segProgress.length; i++) {
+      const t = segProgress[i];
+      if (t <= 0) break;
+      if (t >= 1) {
+        drawn.push(pts[i + 1]);
+      } else {
+        movingHead = {
+          x: pts[i].x + (pts[i + 1].x - pts[i].x) * t,
+          y: pts[i].y + (pts[i + 1].y - pts[i].y) * t
+        };
+        drawn.push(movingHead);
+        break;
       }
-      let rem = totalLen * curveProg;
-      const drawn = [pts[0]];
-      for (let i = 0; i < segs.length; i++) {
-        if (rem >= segs[i]) {
-          drawn.push(pts[i + 1]);
-          rem -= segs[i];
-        } else {
-          const f = rem / segs[i];
-          drawn.push({
-            x: pts[i].x + (pts[i + 1].x - pts[i].x) * f,
-            y: pts[i].y + (pts[i + 1].y - pts[i].y) * f
-          });
-          break;
-        }
-      }
+    }
 
+    if (drawn.length > 1) {
       ctx.beginPath();
       ctx.moveTo(drawn[0].x, y0 + ph);
       drawn.forEach(p => ctx.lineTo(p.x, p.y));
@@ -630,11 +627,25 @@
       drawn.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
       ctx.stroke();
       ctx.restore();
+
+      if (movingHead) {
+        ctx.fillStyle = 'rgba(239, 116, 84, 0.32)';
+        ctx.beginPath();
+        ctx.arc(movingHead.x, movingHead.y, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#f6f4ec';
+        ctx.beginPath();
+        ctx.arc(movingHead.x, movingHead.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
-    const activeFIdx = getFrontierIdx(local, !playing && reduced.matches);
     pts.forEach((p, idx) => {
-      const ptT = easeOutQuart((local - 0.85 - idx * 0.65) / 0.55);
+      const ptT = isStatic
+        ? 1
+        : idx === 0
+          ? easeOutQuart((local - 0.18) / 0.45)
+          : easeOutQuart((segProgress[idx - 1] - 0.65) / 0.35);
       if (ptT <= 0) return;
 
       if (idx === activeFIdx) {
@@ -729,6 +740,7 @@
   }
 
   const F_STOPS = [0, 1.55, 2.45, 3.35];
+  const F_STEP_DUR = 0.60;
   function getFrontierIdx(local, isStatic) {
     if (isStatic) return 3;
     if (local < F_STOPS[1]) return 0;
@@ -791,7 +803,7 @@
       fCards.forEach((card, i) => card.classList.toggle('is-peak', i === fIdx));
       const v = VARIANTS[fIdx];
       const fromAcc = fIdx === 0 ? 90.80 : VARIANTS[fIdx - 1].acc;
-      const stepT = isStatic ? 1 : easeOutQuart((local - F_STOPS[fIdx]) / 0.55);
+      const stepT = isStatic ? 1 : easeOutCubic((local - F_STOPS[fIdx]) / F_STEP_DUR);
       accRollEl.textContent = (fromAcc + (v.acc - fromAcc) * stepT).toFixed(2);
       if (accCapEl) {
         accCapEl.textContent = fIdx === 3
@@ -822,7 +834,7 @@
     drawBackdrop(act);
     if (act === 0) drawAct0Horizon(actAlpha);
     if (act === 1) drawAct1Architecture(local, dur, actAlpha);
-    if (act === 2) drawAct2Frontier(local, dur, actAlpha);
+    if (act === 2) drawAct2Frontier(local, dur, actAlpha, isStatic);
     if (act === 3) drawAct3Pulses(local, dur, actAlpha);
   }
 

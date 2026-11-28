@@ -81,21 +81,27 @@
   <section class="wrap section" id="scaling"><div class="section-heading"><div><span class="eyebrow">Four sizes. One family.</span><h2>Choose your balance.</h2></div><p>Scale model width to move along the recognition–compute trade-off. Three independent training seeds test repeatability at every size.</p></div><div class="scale-tabs" role="group" aria-label="Model size"><button data-scale="T" aria-pressed="false">T <span>Tiny</span></button><button data-scale="S" aria-pressed="false">S <span>Small</span></button><button data-scale="M" class="active" aria-pressed="true">M <span>Medium</span></button><button data-scale="L" aria-pressed="false">L <span>Large</span></button></div><div class="scale-detail" id="scale-detail" aria-live="polite"></div><p class="caption">Tables 1 &amp; 3 · Recognition is official-test mean ± sample SD across seeds 3407, 3408 and 3409. Parameter and GFLOP counts are per model and per crop respectively.</p></section>
   <section class="wrap section" id="analysis"><div class="section-heading"><div><span class="eyebrow">Beyond the headline number</span><h2>Where the gains<br>actually happen.</h2></div><p>HybridRSC-M improves F1 in 22 of 27 classes against released RSPNet-L. Inspect the gains alongside the remaining weaknesses.</p></div><div class="analysis-grid"><div><div class="chart-label">Per-class F1 difference <span>Percentage points</span></div><div id="class-bars"></div><button class="text-button" id="class-toggle" aria-expanded="false">Show all 27 classes</button><p class="caption">Figure 3 · HybridRSC-M minus released RSPNet-L · Official test split. Initial view shows the five largest gains and all five declines.</p></div><aside class="error-panel"><span class="eyebrow">What remains difficult</span><h3>Texture is still<br>the hard part.</h3><div class="donut" role="img" aria-label="HybridRSC-L errors: unevenness only 47.6%, condition only 26.1%, material only 13.6%, multiple attributes 12.7%"><div><strong>47.6<span>%</span></strong><span>unevenness only</span></div></div><ul class="error-legend"><li><i></i>Unevenness only <strong>47.6%</strong></li><li><i></i>Condition only <strong>26.1%</strong></li><li><i></i>Material only <strong>13.6%</strong></li><li><i></i>Multiple attributes <strong>12.7%</strong></li></ul><p class="caption">Section 5.5 · Breakdown of HybridRSC-L’s 3,495 official-test errors. Different checkpoint from the per-class comparison.</p></aside></div></section>
   <section class="wrap section closing" id="citation">
-    <span class="eyebrow">The takeaway</span>
-    <h2>Compact models.<br><em>Measured trade-offs.</em></h2>
-    <p>HybridRSC brings fine-grained road understanding into a 1.54–8.75M parameter family. Its value lies in the balance between recognition, latency and memory.</p>
-    <div class="cite-box">
-      <div class="cite-head">
-        <span class="eyebrow">Citation (BibTeX)</span>
-        <button class="copy-btn" id="copy-bibtex" type="button">Copy BibTeX</button>
+    <div class="closing-grid">
+      <div class="closing-copy">
+        <span class="eyebrow">The takeaway</span>
+        <h2>Compact models.<br><em>Measured trade-offs.</em></h2>
+        <p>HybridRSC brings fine-grained road understanding into a 1.54–8.75M parameter family. Its value lies in the balance between recognition, latency and memory.</p>
       </div>
-      <pre id="bibtex-code">@misc{hybridrsc2026,
+      <div class="closing-side">
+        <div class="cite-box">
+          <div class="cite-head">
+            <span class="eyebrow">Citation (BibTeX)</span>
+            <button class="copy-btn" id="copy-bibtex" type="button">Copy BibTeX</button>
+          </div>
+          <pre id="bibtex-code">@misc{hybridrsc2026,
   title  = {HybridRSC: Compact Gated CNN--Attention Networks for Fine-Grained Road Surface Classification},
   year   = {2026},
   url    = {https://github.com/JinboLv/HybridRSC}
 }</pre>
+        </div>
+        <details><summary>Evaluation scope &amp; limitations</summary><p>Results use pre-cropped RSCD road patches, not full driving scenes. Only HybridRSC has three independent training seeds. RSPNet uses released checkpoints; other benchmark families share a 60-epoch recipe without per-model tuning. The small recognition gaps to EfficientNet-B0 and EfficientNetV2-B2 are statistically inconclusive. Runtime is measured on RTX 5090 GPUs, not automotive hardware. Visual surface labels are not friction measurements.</p></details>
+      </div>
     </div>
-    <details><summary>Evaluation scope &amp; limitations</summary><p>Results use pre-cropped RSCD road patches, not full driving scenes. Only HybridRSC has three independent training seeds. RSPNet uses released checkpoints; other benchmark families share a 60-epoch recipe without per-model tuning. The small recognition gaps to EfficientNet-B0 and EfficientNetV2-B2 are statistically inconclusive. Runtime is measured on RTX 5090 GPUs, not automotive hardware. Visual surface labels are not friction measurements.</p></details>
   </section>
 </main>
 <footer class="wrap">

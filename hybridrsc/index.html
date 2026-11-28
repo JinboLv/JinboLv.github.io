@@ -84,22 +84,19 @@
     <div class="closing-grid">
       <div class="closing-copy">
         <span class="eyebrow">The takeaway</span>
-        <h2>Compact models.<br><em>Measured trade-offs.</em></h2>
+        <h2>Compact models.<br><em>Measured trade&#8209;offs.</em></h2>
         <p>HybridRSC brings fine-grained road understanding into a 1.54–8.75M parameter family. Its value lies in the balance between recognition, latency and memory.</p>
       </div>
-      <div class="closing-side">
-        <div class="cite-box">
-          <div class="cite-head">
-            <span class="eyebrow">Citation (BibTeX)</span>
-            <button class="copy-btn" id="copy-bibtex" type="button">Copy BibTeX</button>
-          </div>
-          <pre id="bibtex-code">@misc{hybridrsc2026,
+      <div class="cite-box">
+        <div class="cite-head">
+          <span class="eyebrow">Citation (BibTeX)</span>
+          <button class="copy-btn" id="copy-bibtex" type="button">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-code">@misc{hybridrsc2026,
   title  = {HybridRSC: Compact Gated CNN--Attention Networks for Fine-Grained Road Surface Classification},
   year   = {2026},
   url    = {https://github.com/JinboLv/HybridRSC}
 }</pre>
-        </div>
-        <details><summary>Evaluation scope &amp; limitations</summary><p>Results use pre-cropped RSCD road patches, not full driving scenes. Only HybridRSC has three independent training seeds. RSPNet uses released checkpoints; other benchmark families share a 60-epoch recipe without per-model tuning. The small recognition gaps to EfficientNet-B0 and EfficientNetV2-B2 are statistically inconclusive. Runtime is measured on RTX 5090 GPUs, not automotive hardware. Visual surface labels are not friction measurements.</p></details>
       </div>
     </div>
   </section>

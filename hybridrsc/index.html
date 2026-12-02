@@ -14,8 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <title>HybridRSC — See the surface. Keep it compact.</title>
   <link rel="preload" href="assets/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css"><script src="data.js" defer></script><script src="app.js" defer></script>
-  <link rel="stylesheet" href="showcase.css"><script src="showcase.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261202"><script src="data.js?v=20261202" defer></script><script src="app.js?v=20261202" defer></script>
+  <link rel="stylesheet" href="showcase.css?v=20261202"><script src="showcase.js?v=20261202" defer></script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -33,25 +33,20 @@
 <main id="top">
   <section class="motion-showcase wrap" id="motion-showcase" aria-label="HybridRSC animated research showcase"></section>
   <section class="hero wrap">
-    <div class="hero-bottom">
-      <div>
-        <div class="eyebrow">Computer vision / Road surface understanding</div>
-        <h1 class="hero-lead">See the surface. Keep it compact.</h1>
-        <p class="hero-summary">Compact gated CNN–attention networks for fine-grained road surface classification. Local texture and spatial context, balanced across four width-scaled model sizes.</p>
-        <div class="hero-actions">
-          <a class="button" href="#benchmark">Explore the results</a>
-          <a class="button button-secondary" href="https://github.com/JinboLv/HybridRSC" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="button button-secondary" href="https://huggingface.co/jinbo2277/HybridRSC" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-          <a class="button button-secondary" href="#citation">BibTeX</a>
-        </div>
+    <div class="hero-stack">
+      <div class="eyebrow">Computer vision / Road surface understanding</div>
+      <h1 class="hero-lead">See the surface. Keep it compact.</h1>
+      <p class="hero-summary">Compact gated CNN–attention networks for fine-grained road surface classification. Local texture and spatial context, balanced across four width-scaled model sizes.</p>
+      <p class="hero-question">How much road understanding can fit into a compact model?</p>
+      <div class="hero-note-meta">
+        <div class="attribute-tags"><span>Condition</span><span>Material</span><span>Unevenness</span></div>
+        <small>27 visual surface classes · Official RSCD split</small>
       </div>
-      <div class="hero-note">
-        <span class="eyebrow">The research question</span>
-        <p>How much road understanding can fit into a compact model?</p>
-        <div class="hero-note-meta">
-          <div class="attribute-tags"><span>Condition</span><span>Material</span><span>Unevenness</span></div>
-          <small>27 visual surface classes · Official RSCD split</small>
-        </div>
+      <div class="hero-actions">
+        <a class="button" href="#benchmark">Explore the results</a>
+        <a class="button button-secondary" href="https://github.com/JinboLv/HybridRSC" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="button button-secondary" href="https://huggingface.co/jinbo2277/HybridRSC" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+        <a class="button button-secondary" href="#citation">BibTeX</a>
       </div>
     </div>
   </section>

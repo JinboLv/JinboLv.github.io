@@ -8,6 +8,10 @@
 
   <ul class="education-list news-list">
     <li>
+      <time>2026.12.02</time>
+      <span>We released <a href="{{ '/hybridrsc/' | relative_url }}">HybridRSC</a>.</span>
+    </li>
+    <li>
       <time>2026.08.26</time>
       <span>The start of the dream</span>
     </li>

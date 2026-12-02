@@ -713,7 +713,8 @@
     c.closePath();
   }
 
-  const F_STOPS = [0, 1.55, 2.45, 3.35];
+  const F_SLOT = CHAPTERS[2].duration / VARIANTS.length;
+  const F_STOPS = VARIANTS.map((_, i) => i * F_SLOT);
   const F_STEP_DUR = 0.60;
   function getFrontierIdx(local, isStatic) {
     if (isStatic) return 3;
